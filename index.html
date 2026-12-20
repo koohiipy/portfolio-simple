@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clara Ríos · Diseño gráfico</title>
+  <style>
+    :root { --acento: #4433bb; }
+    body {
+      margin: auto;
+      width: min(90%, 1080px);
+      background: #faf9f4;
+      color: #21211e;
+      font: 1rem/1.5 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    header, nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    header { justify-content: space-between; padding: 1.4rem 0; border-bottom: 1px solid; }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:hover, strong, footer a { color: var(--acento); }
+    .intro, footer { padding: clamp(3rem, 8vw, 7rem) 0; }
+    h1, h2, h3 { margin: 0; letter-spacing: -.05em; line-height: 1.1; }
+    h1 { font-size: clamp(3rem, 10vw, 7.5rem); }
+    .intro p { max-width: 42ch; font-size: clamp(1.2rem, 3vw, 1.7rem); margin-bottom: 0; }
+    h2 { font-size: 2rem; margin-bottom: 1.4rem; }
+    .galeria { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .obra { aspect-ratio: 16/10; display: grid; place-items: center; overflow: hidden; }
+    .sol { background: #ffac76; }
+    .sol::before {
+      content: ""; width: 48%; aspect-ratio: 1; border-radius: 50%;
+      background: repeating-linear-gradient(#ab2818 0 9px, transparent 9px 13px);
+      transform: rotate(-26deg);
+    }
+    .onda { background: #d6d2ff; }
+    .onda::before {
+      content: ""; width: 33%; aspect-ratio: 1; border-radius: 50%;
+      background: var(--acento); box-shadow: -3em 3em var(--acento), 3em -3em var(--acento);
+    }
+    h3 { font-size: 1.6rem; margin-top: 1rem; }
+    article p { margin: .5rem 0; }
+    footer a { font-size: clamp(1.3rem, 5vw, 3rem); }
+    @media (max-width: 640px) {
+      .galeria { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Clara Ríos</strong>
+    <nav>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <h1>Hola, soy Clara<span style="color:var(--acento)">.</span></h1>
+      <p>Soy diseñadora gráfica en Asunción. Creo identidades visuales y carteles para proyectos culturales.</p>
+    </section>
+    <section id="proyectos">
+      <h2>Proyectos</h2>
+      <div class="galeria">
+        <article>
+          <div class="obra sol" aria-hidden="true"></div>
+          <h3>Sol de enero</h3>
+          <p>Serie de carteles para un ciclo de cine al aire libre.</p>
+        </article>
+        <article>
+          <div class="obra onda" aria-hidden="true"></div>
+          <h3>Onda corta</h3>
+          <p>Identidad visual y portadas para una radio independiente.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer id="contacto">
+    <h2>Contacto</h2>
+    <a href="mailto:hola@example.com">hola@example.com</a>
+  </footer>
+</body>
+</html>
